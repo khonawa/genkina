@@ -2,34 +2,9 @@
 (function (window, document) {
   'use strict';
 
-  function mergeResults(localObj, remoteObj) {
-    var merged = Object.assign({}, remoteObj || {}, localObj || {});
-    Object.keys(remoteObj || {}).forEach(function (edition) {
-      var localEd = Object.assign({}, (remoteObj && remoteObj[edition]) || {}, (localObj && localObj[edition]) || {});
-      Object.keys((remoteObj && remoteObj[edition]) || {}).forEach(function (lesson) {
-        var rScore = remoteObj[edition][lesson];
-        var lScore = localEd[lesson];
-        if (typeof lScore === 'undefined' || (typeof rScore === 'number' && rScore > lScore)) {
-          localEd[lesson] = rScore;
-        }
-      });
-      merged[edition] = localEd;
-    });
-    return merged;
-  }
-
   function syncCloudResults() {
     if (!storageOK || !window.GenkiSync || typeof window.GenkiSync.loadProgress !== 'function') return;
-    window.GenkiSync.loadProgress().then(function (data) {
-      if (!data || !data.Results) return;
-      var currentLocal = localStorage.Results ? JSON.parse(localStorage.Results) : {};
-      var combined = mergeResults(currentLocal, data.Results);
-      localStorage.Results = JSON.stringify(combined);
-      if (document.getElementById('exercise-list') && window.Genki && Genki.create && Genki.create.exerciseList) {
-        Genki.create.removeExerciseList();
-        Genki.create.exerciseList();
-      }
-    }).catch(function () {});
+    window.GenkiSync.loadProgress().catch(window.GenkiSync.reportError);
   }
   
   // primary object for functionality of Genki exercises
@@ -1137,7 +1112,7 @@
           window.GenkiSync.saveProgress({
             Results: lessonsResults,
             updatedAt: new Date().toISOString()
-          }).catch(function () {});
+          }).catch(window.GenkiSync.reportError);
         }
 
         Genki.create.removeExerciseList();

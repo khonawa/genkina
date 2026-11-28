@@ -194,7 +194,11 @@
   
   // # EXERCISE RESULTS #
   // Displays exercise results next to each exercise
-  if (storageOK && localStorage.Results) {
+  function renderResults() {
+    document.querySelectorAll('#lessons .exercise-results').forEach(function (badge) {
+      badge.remove();
+    });
+    if (storageOK && localStorage.Results) {
     var exResults = JSON.parse(localStorage.Results)[/lessons-3rd/.test(window.location.pathname) ? '3rd' : '2nd'], k;
 
     for (k in exResults) {
@@ -204,6 +208,9 @@
         }
       }
     }
-  }  
+    }
+  }
+  renderResults();
+  window.addEventListener('genki:results-updated', renderResults);
   
 }(window, document));
