@@ -8,6 +8,16 @@ const source = fs.readFileSync(new URL('resources/javascript/sync.js', root), 'u
 const apiSource = fs.readFileSync(new URL('api/progress.js', root), 'utf8');
 const { default: handler } = await import('data:text/javascript;base64,' + Buffer.from(apiSource).toString('base64'));
 
+test('Vercel canonicalizes directory URLs so edition-relative quiz links resolve correctly', () => {
+  const config = JSON.parse(fs.readFileSync(new URL('vercel.json', root), 'utf8'));
+  assert.equal(config.trailingSlash, true);
+  const index = fs.readFileSync(new URL('lessons-3rd/index.html', root), 'utf8');
+  const href = index.match(/href="([^"]*lesson-0\/hiragana-3\/)"/)[1];
+  const target = new URL(href, 'https://genkina.vercel.app/lessons-3rd/');
+  assert.equal(target.pathname, '/lessons-3rd/lesson-0/hiragana-3/');
+  assert.ok(fs.existsSync(new URL('.' + target.pathname + 'index.html', root)));
+});
+
 function client(fetch) {
   const localStorage = {
     genki_sync_key: 'test-key',

@@ -14,6 +14,7 @@
 ## Current Status
 
 ### Local Fix Implemented (2026-11-28; deployment still required)
+- Follow-up routing fix: `vercel.json` sets `trailingSlash: true`. Without canonical directory URLs, visiting `/lessons-3rd` makes relative quiz links resolve to `/lesson-0/...` instead of `/lessons-3rd/lesson-0/...`, causing 404s. Redeploy this configuration; existing bad URLs should be replaced with links from `/lessons-3rd/`.
 - All pages that use the quiz engine now load `sync.js` before the maintained `genki.js` source. The two edition indexes also load `homepage.js` so cloud results refresh the score badges. Minified copies are no longer used by these pages; no minification build tooling is present in this repository.
 - `window.GenkiSync` downloads once per page, merges into `localStorage.Results`, uploads existing local scores, refreshes visible scores, and reports failures while preserving local scores.
 - The API validates scores, checks Redis failures, disables response caching, and atomically merges maximum scores using Redis `EVAL` to avoid concurrent-browser overwrites. The token must permit `GET` and `EVAL` (including `GET`/`SET` inside the script).
