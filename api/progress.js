@@ -4,8 +4,18 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Invalid or missing sync key' });
   }
 
-  const redisUrl = process.env.STORAGE_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const redisToken = process.env.STORAGE_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  // Replace these two lines in your current file:
+  const redisUrl =
+    process.env.SYNC_SECRET_KEY_KV_REST_API_URL ||
+    process.env.STORAGE_KV_REST_API_URL ||
+    process.env.STORAGE_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL;
+  const redisToken =
+    process.env.SYNC_SECRET_KEY_KV_REST_API_TOKEN ||
+    process.env.STORAGE_KV_REST_API_TOKEN ||
+    process.env.STORAGE_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN;
+
   const storageKey = 'genki_study_progress';
 
   // Fetch saved progress
