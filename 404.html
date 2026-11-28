@@ -23,7 +23,7 @@
         <h2 class="title" id="not-found" style="font-size:38px;">404 Not Found</h2>
         <p style="font-size:20px;">Sorry, the page you're looking for cannot be found.</p>
         <p style="font-size:18px;">お探しのページは見つかりませんでした。</p>
-        <p><a href="https://sethclydesdale.github.io/genki-study-resources/" id="404-home" class="button"><i class="fa">&#xf015;</i>Return to the Index / TOPページに戻る</a></p>
+        <p><a href="https://genkina.vercel.app/lessons-3rd/" id="404-home" class="button"><i class="fa">&#xf015;</i>Return to the Index / TOPページに戻る</a></p>
       </div>
     </div>
     
@@ -43,8 +43,8 @@
     
     <script src="https://sethclydesdale.github.io/genki-study-resources/resources/javascript/all.min.js"></script>
     <script>(function (window, document) {
-      if (navigator.cookieEnabled && window.localStorage && localStorage.GenkiEdition == '3rd') {
-        document.getElementById('404-home').href += 'lessons-3rd/';
+      if (window.location.protocol == 'file:') {
+        document.getElementById('404-home').href = 'lessons-3rd/index.html';
       }
         
       // makes corrections to the page if used on the local file system
